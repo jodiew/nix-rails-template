@@ -13,7 +13,6 @@
       devShells.x86_64-linux.default = pkgs.mkShell {
         packages = with pkgs; [
           ruby_4_0 # pin the interpreter
-          # bundler
           nodejs_latest # for asset pipeline / esbuild
           sqlite
           libyaml # for psych
@@ -23,10 +22,16 @@
         ];
 
         shellHook = ''
-          export BUNDLE_PATH="$PWD/.bundle"
-          ruby --version
-          bundle install
-          rails --version
+          export GEM_HOME=$PWD/.gem
+          export GEM_PATH=$GEM_HOME
+          export PATH=$GEM_HOME/bin:$PATH
+
+          # Install specific bundler version
+          gem install bundler rails
+
+          ruby -v
+          bundler -v
+          rails -v
         '';
       };
     };
