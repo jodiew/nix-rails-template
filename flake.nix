@@ -22,12 +22,12 @@
         ];
 
         shellHook = ''
-          export GEM_HOME=$PWD/.gem
-          export GEM_PATH=$GEM_HOME
-          export PATH=$GEM_HOME/bin:$PATH
+          export GEM_HOME="$PWD/.gem"
+          export GEM_PATH="$GEM_HOME"
+          export PATH="$GEM_HOME/bin:$PATH"
 
           # Install specific bundler version
-          gem install bundler rails
+          # gem install bundler rails
 
           ruby -v
           bundler -v
