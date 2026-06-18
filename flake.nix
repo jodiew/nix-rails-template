@@ -13,9 +13,9 @@
       devShells.x86_64-linux.default = pkgs.mkShell {
         packages = with pkgs; [
           ruby_4_0 # pin the interpreter
-          bundler
+          # bundler
           nodejs_latest # for asset pipeline / esbuild
-          splite
+          sqlite
           libyaml # for psych
           pkg-config
           chromedriver # for selenium tests
