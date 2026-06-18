@@ -1,8 +1,8 @@
 {
-    "nixEnvSelector.nixFile": "${workspaceFolder}/flake.nix",
     "rubyLsp.rubyVersionManager": {
         "identifier": "none",
     },
+    "rubyLsp.formatter": "auto",
     "[ruby]": {
         "editor.defaultFormatter": "Shopify.ruby-lsp",
         "editor.formatOnSave": true,
@@ -10,7 +10,11 @@
             "source.fixAll.rubyLsp": "explicit",
         },
     },
-    "[erb]": {
-        "editor.tabSize": 2,
+    "git.ignoreLimitWarning": true,
+    "search.exclude": {
+        "**/.bundle": true,
+        "**/.direnv": true,
+        "**/.gems": true
     },
+    "editor.tabSize": 2,
 }
